@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buxgalteriya Ultimate Cloud</title>
+    <title>Maktab Buxgalteriya Cloud</title>
+
+    <meta property="og:title" content="Maktab Buxgalteriya Cloud">
+    <meta property="og:description" content="Talabalar hisob-kitobi va davomatini boshqarish tizimi">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1000">
+    <meta property="og:url" content="https://maktab-hisob.vercel.app">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2653/2653500.png" type="image/x-icon">
+
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -53,8 +60,7 @@
         .modal-overlay { background: rgba(0,0,0,0.5); display: none; }
         .card { background: var(--card); padding: 30px; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 360px; border: 1px solid var(--border); }
         
-        input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px; width: 100%; box-sizing: border-box; margin-bottom: 12px; outline: none; transition: 0.2s; }
-        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px; width: 100%; box-sizing: border-box; margin-bottom: 12px; outline: none; }
         
         .btn { padding: 10px 18px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
         .btn-primary { background: var(--primary); color: white; }
@@ -82,24 +88,21 @@
 
     <div id="login-overlay">
         <div class="card" style="text-align: center;">
-            <h2 id="login-title">Cloud Buxgalteriya</h2>
-            <div id="login-form">
-                <input type="text" id="username" placeholder="Login">
-                <input type="password" id="password" placeholder="Parol">
-                <button class="btn btn-primary" style="width:100%; justify-content:center" onclick="handleLogin()">Kirish</button>
-                <button class="btn" style="background:none; color:var(--primary); font-size:12px; margin-top:10px" onclick="toggleRecover(true)">Parolni unutdim</button>
-            </div>
-            <div id="recover-form" style="display:none">
-                <input type="text" id="rec-phone" placeholder="Telefon raqamingiz">
-                <button class="btn btn-primary" style="width:100%; justify-content:center" onclick="handleRecover()">Parolni olish</button>
-                <button class="btn" style="background:none; margin-top:10px" onclick="toggleRecover(false)">Orqaga</button>
+            <h2>Cloud Buxgalteriya</h2>
+            <input type="text" id="username" placeholder="Login">
+            <input type="password" id="password" placeholder="Parol">
+            <button class="btn btn-primary" style="width:100%; justify-content:center" onclick="handleLogin()">Kirish</button>
+            <button class="btn" style="background:none; color:var(--primary); font-size:12px; margin-top:10px" onclick="toggleRecover(true)">Parolni unutdim</button>
+            <div id="recover-form" style="display:none; margin-top:15px">
+                <input type="text" id="rec-phone" placeholder="Telefon: +998...">
+                <button class="btn btn-primary" style="width:100%; justify-content:center" onclick="handleRecover()">Parolni ko'rish</button>
             </div>
         </div>
     </div>
 
     <div id="main-content" style="display:none">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px">
-            <h1 style="margin:0">Maktab Boshqaruvi ☁️</h1>
+            <h1 style="margin:0">Maktab Pro ☁️</h1>
             <div style="display:flex; gap:10px">
                 <button class="btn btn-primary" onclick="addStudent()">+ Talaba</button>
                 <button class="btn btn-outline" onclick="exportExcel()">📊 Excel</button>
@@ -119,28 +122,27 @@
                 <option>May</option><option>Iyun</option><option>Iyul</option><option>Avgust</option>
                 <option>Sentabr</option><option>Oktabr</option><option>Noyabr</option><option>Dekabr</option>
             </select>
-            <input type="text" id="search-input" placeholder="🔍 Ism bo'yicha qidirish..." oninput="renderTable()" style="flex:1; margin:0">
-            <button class="btn btn-outline" onclick="sortByDebt()">🔴 Qarzlar bo'yicha saralash</button>
+            <input type="text" id="search-input" placeholder="🔍 Qidirish..." oninput="renderTable()" style="flex:1; margin:0">
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card"><span>Jami Tushum</span><h2 id="s-total" style="color:var(--primary)">0</h2></div>
-            <div class="stat-card"><span>Chiqim (Ovqat)</span><h2 id="s-food" style="color:var(--danger)">0</h2></div>
-            <div class="stat-card"><span>Sof Foyda</span><h2 id="s-net" style="color:var(--success)">0</h2></div>
+            <div class="stat-card"><span>Tushum</span><h2 id="s-total" style="color:var(--primary)">0</h2></div>
+            <div class="stat-card"><span>Chiqim</span><h2 id="s-food" style="color:var(--danger)">0</h2></div>
+            <div class="stat-card"><span>Foyda</span><h2 id="s-net" style="color:var(--success)">0</h2></div>
         </div>
 
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
-                        <th style="width:40px">T/r</th>
+                        <th style="width:40px">Tr</th>
                         <th style="width:60px">Dars</th>
-                        <th>Talaba F.I.O</th>
-                        <th style="width:140px">O'qish narxi</th>
-                        <th style="width:140px">Ovqat puli</th>
-                        <th>Sof Foyda</th>
-                        <th>Holati</th>
-                        <th style="width:40px"></th>
+                        <th>Ism Sharif</th>
+                        <th style="width:140px">Narx</th>
+                        <th style="width:140px">Ovqat</th>
+                        <th>Sof</th>
+                        <th>Holat</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody id="table-body"></tbody>
@@ -150,34 +152,28 @@
 
     <div id="modal-settings" class="modal-overlay">
         <div class="card">
-            <h3>⚙️ Tizim Sozlamalari</h3>
-            <label style="font-size:11px; color:var(--sub)">Login & Parol</label>
+            <h3>⚙️ Sozlamalar</h3>
             <input type="text" id="set-user" placeholder="Login">
             <input type="text" id="set-pass" placeholder="Parol">
-            <input type="text" id="set-phone" placeholder="Tiklash telefoni">
-            <hr style="opacity:0.2; margin:15px 0">
-            <label style="font-size:11px; color:var(--sub)">Telegram Xabarnoma (Bot Token)</label>
+            <input type="text" id="set-phone" placeholder="Telefon">
             <input type="text" id="set-tg-token" placeholder="Bot Token">
-            <input type="text" id="set-chat-id" placeholder="Chat ID (Admin)">
+            <input type="text" id="set-chat-id" placeholder="Chat ID">
             <div style="display:flex; gap:10px">
-                <button class="btn btn-primary" style="flex:1" onclick="saveSettings()">Saqlash</button>
-                <button class="btn btn-outline" style="flex:1" onclick="closeSettings()">Yopish</button>
+                <button class="btn btn-primary" onclick="saveSettings()">Saqlash</button>
+                <button class="btn btn-outline" onclick="closeSettings()">Yopish</button>
             </div>
         </div>
     </div>
 
     <script>
         let myChart;
-
         function handleLogin() {
-            if(document.getElementById('username').value === window.config.user && 
-               document.getElementById('password').value === window.config.pass) {
+            if(document.getElementById('username').value === window.config.user && document.getElementById('password').value === window.config.pass) {
                 sessionStorage.setItem('isAuth', 'true');
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('main-content').style.display = 'block';
-                updateChart();
                 renderTable();
-            } else { alert("Xato!"); }
+            } else alert("Xato!");
         }
 
         function renderTable() {
@@ -186,158 +182,94 @@
             const tbody = document.getElementById('table-body');
             const data = window.archiveData[m] || [];
             tbody.innerHTML = '';
-
             let tP=0, tF=0, tN=0;
 
             data.forEach((s, i) => {
                 if(s.name.toLowerCase().includes(search)) {
                     const net = s.price - s.food;
                     tP += s.price; tF += s.food; tN += net;
-                    
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>${i+1}</td>
-                            <td><button class="attendance-btn ${s.att ? 'present':'absent'}" onclick="toggleAtt(${i})">${s.att ? '✅':'❌'}</button></td>
-                            <td><input class="table-input" value="${s.name}" onchange="update(${i}, 'name', this.value)"></td>
-                            <td><input class="table-input" type="number" value="${s.price}" onchange="update(${i}, 'price', this.value)"></td>
-                            <td><input class="table-input" type="number" value="${s.food}" onchange="update(${i}, 'food', this.value)"></td>
-                            <td><strong>${net.toLocaleString()}</strong></td>
-                            <td><button class="status-badge ${s.st}" onclick="nextStatus(${i})">${getStatusLabel(s.st)}</button></td>
-                            <td><button onclick="remove(${i})" style="color:var(--danger); background:none; border:none; cursor:pointer">🗑</button></td>
-                        </tr>`;
+                    tbody.innerHTML += `<tr>
+                        <td>${i+1}</td>
+                        <td><button class="attendance-btn ${s.att ? 'present':'absent'}" onclick="toggleAtt(${i})">${s.att ? '✅':'❌'}</button></td>
+                        <td><input value="${s.name}" onchange="update(${i}, 'name', this.value)" style="border:none; background:none"></td>
+                        <td><input type="number" value="${s.price}" onchange="update(${i}, 'price', this.value)" style="border:none; width:100px"></td>
+                        <td><input type="number" value="${s.food}" onchange="update(${i}, 'food', this.value)" style="border:none; width:100px"></td>
+                        <td>${net.toLocaleString()}</td>
+                        <td><button class="status-badge ${s.st}" onclick="nextStatus(${i})">${getStatusLabel(s.st)}</button></td>
+                        <td><button onclick="remove(${i})">🗑</button></td>
+                    </tr>`;
                 }
             });
+            document.getElementById('s-total').innerText = tP.toLocaleString();
+            document.getElementById('s-food').innerText = tF.toLocaleString();
+            document.getElementById('s-net').innerText = tN.toLocaleString();
+            updateChart(tP, tF);
+        }
 
-            document.getElementById('s-total').innerText = tP.toLocaleString() + " UZS";
-            document.getElementById('s-food').innerText = tF.toLocaleString() + " UZS";
-            document.getElementById('s-net').innerText = tN.toLocaleString() + " UZS";
-            updateChart();
+        function updateChart(tP, tF) {
+            const ctx = document.getElementById('myChart');
+            if(myChart) myChart.destroy();
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: ['Tushum', 'Chiqim'], datasets: [{ data: [tP, tF], backgroundColor: ['#6366f1', '#ef4444'] }] },
+                options: { maintainAspectRatio: false }
+            });
         }
 
         function toggleAtt(idx) {
             const m = document.getElementById('month-select').value;
-            let s = window.archiveData[m][idx];
-            s.att = !s.att;
-            if(!s.att) s.food = 0; // Agar kelmasa ovqat puli 0
-            window.saveToCloud();
-            renderTable();
+            window.archiveData[m][idx].att = !window.archiveData[m][idx].att;
+            if(!window.archiveData[m][idx].att) window.archiveData[m][idx].food = 0;
+            window.saveToCloud(); renderTable();
         }
 
         function nextStatus(idx) {
             const m = document.getElementById('month-select').value;
             const modes = ['st-debt', 'st-partial', 'st-paid'];
             let s = window.archiveData[m][idx];
-            let curr = modes.indexOf(s.st);
-            s.st = modes[(curr + 1) % 3];
-            
-            if(s.st === 'st-paid' && window.config.tgToken) {
-                sendTG(`To'lov qabul qilindi: ${s.name}\nSumma: ${s.price.toLocaleString()} UZS`);
-            }
-            
-            window.saveToCloud();
-            renderTable();
-        }
-
-        async function sendTG(msg) {
-            if(!window.config.tgToken) return;
-            const url = `https://api.telegram.org/bot${window.config.tgToken}/sendMessage?chat_id=${window.config.chatId}&text=${encodeURIComponent(msg)}`;
-            await fetch(url);
+            s.st = modes[(modes.indexOf(s.st) + 1) % 3];
+            window.saveToCloud(); renderTable();
         }
 
         function addStudent() {
             const m = document.getElementById('month-select').value;
             if(!window.archiveData[m]) window.archiveData[m] = [];
             window.archiveData[m].push({ name: '', price: 0, food: 0, st: 'st-debt', att: true });
-            window.saveToCloud();
-            renderTable();
+            window.saveToCloud(); renderTable();
         }
 
-        function sortByDebt() {
-            const m = document.getElementById('month-select').value;
-            window.archiveData[m].sort((a, b) => (a.st === 'st-debt' ? -1 : 1));
-            renderTable();
-        }
-
-        function updateChart() {
-            const ctx = document.getElementById('myChart').getContext('2d');
-            const m = document.getElementById('month-select').value;
-            const data = window.archiveData[m] || [];
-            
-            let total = data.reduce((a, b) => a + b.price, 0);
-            let food = data.reduce((a, b) => a + b.food, 0);
-
-            if(myChart) myChart.destroy();
-            myChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Tushum', 'Chiqim'],
-                    datasets: [{
-                        label: m + ' oyi tahlili',
-                        data: [total, food],
-                        backgroundColor: ['#6366f1', '#ef4444'],
-                        borderRadius: 10
-                    }]
-                },
-                options: { maintainAspectRatio: false }
-            });
-        }
-
-        function exportExcel() {
-            const m = document.getElementById('month-select').value;
-            const data = (window.archiveData[m] || []).map(s => ({
-                'Talaba': s.name, 'Summa': s.price, 'Ovqat': s.food, 'Holat': getStatusLabel(s.st)
-            }));
-            const ws = XLSX.utils.json_to_sheet(data);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Hisobot");
-            XLSX.writeFile(wb, `Hisobot_${m}.xlsx`);
-        }
-
-        // Qolgan funksiyalar (avvalgi koddan hech narsa o'zgarmadi)
-        function update(idx, f, v) { window.archiveData[document.getElementById('month-select').value][idx][f] = f === 'name' ? v : (parseFloat(v) || 0); window.saveToCloud(); renderTable(); }
+        function update(idx, f, v) { window.archiveData[document.getElementById('month-select').value][idx][f] = f === 'name' ? v : parseFloat(v); window.saveToCloud(); renderTable(); }
         function getStatusLabel(st) { return st==='st-paid'?'TO\'LANDI':st==='st-partial'?'QISMAN':'QARZ'; }
-        function remove(idx) { if(confirm("O'chirilsinmi?")) { window.archiveData[document.getElementById('month-select').value].splice(idx, 1); window.saveToCloud(); renderTable(); } }
-        function openSettings() { 
-            document.getElementById('set-user').value = window.config.user; 
-            document.getElementById('set-pass').value = window.config.pass; 
-            document.getElementById('set-phone').value = window.config.phone;
-            document.getElementById('set-tg-token').value = window.config.tgToken || '';
-            document.getElementById('set-chat-id').value = window.config.chatId || '';
-            document.getElementById('modal-settings').style.display = 'flex'; 
-        }
+        function remove(idx) { if(confirm("O'chirish?")) { window.archiveData[document.getElementById('month-select').value].splice(idx,1); window.saveToCloud(); renderTable(); } }
+        function openSettings() { document.getElementById('modal-settings').style.display = 'flex'; }
         function closeSettings() { document.getElementById('modal-settings').style.display = 'none'; }
-        function saveSettings() {
+        function saveSettings() { 
             window.config = { 
                 user: document.getElementById('set-user').value, 
                 pass: document.getElementById('set-pass').value, 
                 phone: document.getElementById('set-phone').value,
                 tgToken: document.getElementById('set-tg-token').value,
                 chatId: document.getElementById('set-chat-id').value
-            };
-            window.saveConfigToCloud(); alert("Saqlandi!"); closeSettings();
+            }; 
+            window.saveConfigToCloud(); alert("Saqlandi!"); closeSettings(); 
         }
         function logout() { sessionStorage.clear(); location.reload(); }
-        function toggleRecover(s) { document.getElementById('login-form').style.display = s?'none':'block'; document.getElementById('recover-form').style.display = s?'block':'none'; }
-        function handleRecover() { if(document.getElementById('rec-phone').value === window.config.phone) alert("Parol: " + window.config.pass); }
+
+        function exportExcel() {
+            const m = document.getElementById('month-select').value;
+            const ws = XLSX.utils.json_to_sheet(window.archiveData[m]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+            XLSX.writeFile(wb, `Hisobot_${m}.xlsx`);
+        }
 
         function exportPDF() {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            const m = document.getElementById('month-select').value;
-            doc.text(`${m} oyi hisoboti`, 14, 15);
-            const rows = (window.archiveData[m] || []).map((s, i) => [i+1, s.name, s.price, s.food, getStatusLabel(s.st)]);
-            doc.autoTable({ head: [['Tr', 'FIO', 'Narx', 'Ovqat', 'Holat']], body: rows, startY: 20 });
-            doc.save(`Hisobot_${m}.pdf`);
+            doc.text("Hisobot", 14, 15);
+            doc.autoTable({ html: 'table' });
+            doc.save("Hisobot.pdf");
         }
-
-        window.onload = () => {
-            const mNames = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
-            document.getElementById('month-select').value = mNames[new Date().getMonth()];
-            if(sessionStorage.getItem('isAuth') === 'true') {
-                document.getElementById('login-overlay').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-            }
-        };
     </script>
 </body>
 </html>
